@@ -41,6 +41,10 @@ export function Manifesto() {
             />
           </div>
 
+          <span className="manifesto__ghost" aria-hidden="true">
+            {String(active + 1).padStart(2, '0')}
+          </span>
+
           <div className="manifesto__stage">
             {MANIFESTO_LINES.map((line, i) => (
               <ManifestoLine
@@ -54,13 +58,21 @@ export function Manifesto() {
             ))}
           </div>
 
-          <div className="manifesto__progress" aria-hidden="true">
-            {MANIFESTO_LINES.map((line, i) => (
-              <span
-                key={line}
-                className={`manifesto__dot${active === i ? ' is-active' : ''}`}
-              />
-            ))}
+          <div className="manifesto__meta" aria-hidden="true">
+            <span className="manifesto__count">
+              {String(active + 1).padStart(2, '0')}
+              <em>/ {String(MANIFESTO_LINES.length).padStart(2, '0')}</em>
+            </span>
+            <div className="manifesto__progress">
+              {MANIFESTO_LINES.map((line, i) => (
+                <span
+                  key={line}
+                  className={`manifesto__dot${active === i ? ' is-active' : ''}${
+                    i < active ? ' is-passed' : ''
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -86,12 +98,15 @@ function ManifestoLine({
   const end = (index + 1) / total
 
   const opacity = useTransform(progress, [start, mid, end], [0, 1, 0])
-  const y = useTransform(progress, [start, mid, end], [36, 0, -36])
+  const y = useTransform(progress, [start, mid, end], [44, 0, -44])
+  const scale = useTransform(progress, [start, mid, end], [0.96, 1, 0.97])
+
+  const isFinal = index === total - 1
 
   return (
     <motion.p
-      className="manifesto__line"
-      style={{ opacity, y }}
+      className={`manifesto__line${isFinal ? ' manifesto__line--final' : ''}`}
+      style={{ opacity, y, scale }}
       aria-hidden={!isActive}
     >
       {line}

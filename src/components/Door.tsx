@@ -59,7 +59,6 @@ export function Door() {
         <p className="door__coming">{COPY.coming}</p>
         <h2 className="door__turn">{COPY.turn}</h2>
         <p className="door__filter">{COPY.filter}</p>
-        <p className="door__cta-label">{COPY.ctaLabel}</p>
         <p className="door__counter">
           <strong>{count.toLocaleString('en-IN')}</strong> {COPY.counterSuffix}
         </p>
@@ -75,7 +74,18 @@ export function Door() {
               transition={{ duration: 0.5 }}
               role="status"
             >
+              <img
+                className="success__logo"
+                src="/images/logo-red.png"
+                alt=""
+                width={394}
+                height={609}
+                aria-hidden="true"
+              />
               <p className="success__title">{COPY.successTitle}</p>
+              <p className="success__serial">
+                Number <strong>#{count.toLocaleString('en-IN')}</strong> {COPY.successSerialSuffix}
+              </p>
               <p className="success__body">{COPY.successBody}</p>
             </motion.div>
           ) : (
