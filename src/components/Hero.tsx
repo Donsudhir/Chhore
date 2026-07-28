@@ -11,6 +11,8 @@ export function Hero() {
           width={1920}
           height={1080}
           fetchPriority="high"
+          sizes="100vw"
+          decoding="async"
         />
       </div>
       <div className="hero__scrim" aria-hidden="true" />

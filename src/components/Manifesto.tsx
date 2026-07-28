@@ -30,7 +30,15 @@ export function Manifesto() {
       <div className="manifesto__track" ref={trackRef}>
         <div className="manifesto__sticky">
           <div className="manifesto__bg" aria-hidden="true">
-            <img src="/images/fabric-texture.png" alt="" width={1600} height={1200} />
+            <img
+              src="/images/fabric-texture.png"
+              alt=""
+              width={1600}
+              height={1200}
+              sizes="100vw"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
           <div className="manifesto__stage">

@@ -37,7 +37,15 @@ export function Door() {
   return (
     <section id="join" className="door" aria-label="Join the free">
       <div className="door__media" aria-hidden="true">
-        <img src="/images/silhouette-edge.png" alt="" width={1200} height={1600} />
+        <img
+          src="/images/silhouette-edge.png"
+          alt=""
+          width={1200}
+          height={1600}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div className="door__scrim" aria-hidden="true" />
 
@@ -45,7 +53,7 @@ export function Door() {
         className="door__inner"
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="door__coming">{COPY.coming}</p>
