@@ -255,13 +255,13 @@ button {
 .manifesto__line {
   grid-area: 1 / 1;
   margin: 0;
-  max-width: 16ch;
+  max-width: 18ch;
   text-align: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.75rem, 6.5vw, 3.75rem);
+  font-size: clamp(1.55rem, 5.8vw, 3.35rem);
   letter-spacing: -0.03em;
-  line-height: 1.12;
+  line-height: 1.14;
   will-change: opacity, transform;
 }
 
@@ -515,8 +515,8 @@ button {
   }
 
   .manifesto__line {
-    max-width: 14ch;
-    font-size: clamp(1.55rem, 8.2vw, 2.35rem);
+    max-width: 16ch;
+    font-size: clamp(1.4rem, 7.2vw, 2.15rem);
   }
 
   .waitlist__row {
